@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>LUVTrader - Flight Attendant Portal</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Shared Style Guidance & Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-variant": "#e0e3e5",
+                "outline-variant": "#c5c5d3",
+                "primary": "#00236f",
+                "error": "#ba1a1a",
+                "on-tertiary-container": "#ff8b80",
+                "status-active": "#10B981",
+                "aviation-navy": "#01356F",
+                "surface-container": "#eceef0",
+                "surface": "#f7f9fb",
+                "secondary-container": "#2170e4",
+                "tertiary-fixed": "#ffdad6",
+                "on-error-container": "#93000a",
+                "on-tertiary-fixed-variant": "#93000b",
+                "secondary": "#0058be",
+                "secondary-fixed": "#d8e2ff",
+                "on-secondary-container": "#fefcff",
+                "surface-container-lowest": "#ffffff",
+                "background": "#f7f9fb",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#b6c4ff",
+                "on-primary-fixed-variant": "#264191",
+                "inverse-surface": "#2d3133",
+                "error-container": "#ffdad6",
+                "outline": "#757682",
+                "on-secondary-fixed": "#001a42",
+                "primary-container": "#1e3a8a",
+                "surface-dim": "#d8dadc",
+                "on-primary-container": "#90a8ff",
+                "on-primary": "#ffffff",
+                "on-surface": "#191c1e",
+                "inverse-on-surface": "#eff1f3",
+                "tertiary-container": "#87000a",
+                "on-surface-variant": "#444651",
+                "surface-bright": "#f7f9fb",
+                "sky-tint": "#7A9DB1",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed-dim": "#adc6ff",
+                "on-primary-fixed": "#00164e",
+                "swa-gold": "#FFC439",
+                "on-background": "#191c1e",
+                "inverse-primary": "#b6c4ff",
+                "on-tertiary-fixed": "#410002",
+                "tertiary-fixed-dim": "#ffb4ab",
+                "surface-container-high": "#e6e8ea",
+                "primary-fixed": "#dce1ff",
+                "surface-container-highest": "#e0e3e5",
+                "slate-text": "#4F4F4F",
+                "tertiary": "#5d0004",
+                "on-secondary-fixed-variant": "#004395",
+                "surface-container-low": "#f2f4f6",
+                "surface-tint": "#4059aa",
+                "on-secondary": "#ffffff"
+            },
+            "fontFamily": {
+                "headline-xl": ["Outfit"],
+                "body-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "body-md": ["Inter"],
+                "body-lg": ["Inter"],
+                "data-tabular": ["Inter"],
+                "headline-lg": ["Outfit"],
+                "headline-lg-mobile": ["Outfit"],
+                "headline-md": ["Outfit"]
+            },
+            "fontSize": {
+                "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glass-navy {
+            background: linear-gradient(135deg, #01356F 0%, #00236f 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .pulsing-status {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 196, 57, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 196, 57, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 196, 57, 0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c5c5d3; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- Top AppBar (Mobile Style) -->
+<header class="sticky top-0 z-50 bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md border-b border-white/20 shadow-sm flex justify-between items-center w-full px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-aviation-navy" style="font-variation-settings: 'FILL' 1;">flight_takeoff</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-aviation-navy">LUVTrader</h1>
+</div>
+<div class="flex items-center gap-3">
+<!-- Role Switcher -->
+<div class="relative inline-flex items-center cursor-pointer bg-surface-container-high rounded-full p-1 w-14 h-8" onclick="this.classList.toggle('bg-swa-gold')">
+<div class="bg-white w-6 h-6 rounded-full shadow-md transition-transform duration-200 transform translate-x-0" id="role-toggle"></div>
+</div>
+<!-- Profile Avatar -->
+<div class="relative">
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a Southwest Airlines flight attendant in uniform, smiling confidently, with a soft-focus background of an airport hangar at sunset. The lighting is warm and golden, reinforcing the brand's Southwest Gold accents and premium aviation aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlIcCD0ZPH4gqhVX0DcJa_Fem1CajhPzZ46NCib7IJHAxE1j4gYvHJePQjUeQqBJ57ke2fHS_NH417oel8nRcQyurxWPKe3pwTgrasOY3eN8DEeqzeoeE6_lW2cZ_8tvtLa54isZiH4kQkT1J7sXVpxdpZS8-BRSlOb8ewRhQuTp-luOo6uf6r_Un56U6y9I7ifx6BNDFmoWYGr-EvVOmgfurYeML68VMIG5RZ4MJxEkKjbWZx8DN7JA"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-status-active border-2 border-white rounded-full"></div>
+</div>
+</div>
+</header>
+<main class="px-4 mt-6 max-w-md mx-auto space-y-6">
+<!-- Welcome Section -->
+<section>
+<h2 class="font-headline-md text-headline-md text-aviation-navy">Hello, Sky</h2>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">DAL Base • Active Duty</p>
+</section>
+<!-- Hero Active Watch Card -->
+<section class="glass-navy rounded-xl p-5 text-white shadow-xl relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl">radar</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<span class="bg-swa-gold text-aviation-navy font-bold px-3 py-1 rounded-full text-xs uppercase tracking-tighter">Active Watch</span>
+<span class="text-secondary-fixed font-bold text-lg">$250<span class="text-xs font-normal opacity-70">/mo</span></span>
+</div>
+<div class="space-y-1 mb-6">
+<p class="font-label-md opacity-70 uppercase">Current Strategy</p>
+<h3 class="font-headline-md text-headline-md">Premium Board Clearing</h3>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+<div>
+<p class="font-label-md opacity-60">Pairing #D4219</p>
+<p class="font-bold">DAL ➔ MDW</p>
+</div>
+<div class="text-right">
+<p class="font-label-md opacity-60">Target Credit</p>
+<p class="font-bold text-swa-gold">14.5 Hours</p>
+</div>
+</div>
+</section>
+<!-- Live Progress Timeline -->
+<section class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 shadow-sm">
+<h3 class="font-label-md text-label-md text-aviation-navy mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">timeline</span>
+                CLEARING PROGRESS
+            </h3>
+<div class="relative flex items-center justify-between">
+<!-- Line Background -->
+<div class="absolute h-[2px] bg-outline-variant/30 left-6 right-6 top-4 -z-0"></div>
+<!-- Progress Line -->
+<div class="absolute h-[2px] bg-primary left-6 w-1/2 top-4 -z-0"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="font-label-md text-[10px] text-center w-16 leading-tight">Request Submitted</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="font-label-md text-[10px] text-center w-16 leading-tight">Strategy Managed</span>
+</div>
+<!-- Step 3 (Active) -->
+<div class="flex flex-col items-center gap-2 z-10">
+<div class="w-8 h-8 rounded-full bg-swa-gold text-aviation-navy flex items-center justify-center shadow-md pulsing-status ring-4 ring-swa-gold/20">
+<span class="material-symbols-outlined text-sm animate-spin">sync</span>
+</div>
+<span class="font-label-md text-[10px] text-center w-16 leading-tight font-bold text-primary">Daily Watch</span>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center gap-2 z-10 opacity-40">
+<div class="w-8 h-8 rounded-full bg-white border-2 border-outline-variant text-outline flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">bolt</span>
+</div>
+<span class="font-label-md text-[10px] text-center w-16 leading-tight">Board Cleared</span>
+</div>
+</div>
+</section>
+<!-- Service Guarantees (Bento Row) -->
+<div class="flex gap-3 overflow-x-auto pb-2 custom-scrollbar snap-x">
+<div class="flex-shrink-0 w-32 bg-white p-3 rounded-xl border border-outline-variant/20 shadow-sm snap-start">
+<span class="material-symbols-outlined text-primary mb-2">monitoring</span>
+<p class="font-label-md text-[11px] leading-tight text-aviation-navy font-bold">Daily Active Monitoring</p>
+</div>
+<div class="flex-shrink-0 w-32 bg-white p-3 rounded-xl border border-outline-variant/20 shadow-sm snap-start">
+<span class="material-symbols-outlined text-primary mb-2">chat_bubble</span>
+<p class="font-label-md text-[11px] leading-tight text-aviation-navy font-bold">Managed Communication</p>
+</div>
+<div class="flex-shrink-0 w-32 bg-white p-3 rounded-xl border border-outline-variant/20 shadow-sm snap-start">
+<span class="material-symbols-outlined text-status-active mb-2">verified</span>
+<p class="font-label-md text-[11px] leading-tight text-aviation-navy font-bold">Guaranteed Cleared Board</p>
+</div>
+</div>
+<!-- Submit Request Card -->
+<section class="glass-card rounded-xl p-5 border border-white shadow-lg">
+<h3 class="font-headline-md text-headline-md text-aviation-navy mb-4">Submit Trade Request</h3>
+<form class="space-y-4">
+<div class="flex gap-2">
+<button class="flex-1 bg-aviation-navy text-white py-2 rounded-lg font-label-md text-xs uppercase tracking-widest border-2 border-aviation-navy transition-all active:scale-95" type="button">Drop</button>
+<button class="flex-1 bg-white text-on-surface-variant py-2 rounded-lg font-label-md text-xs uppercase tracking-widest border border-outline-variant/30 hover:border-primary transition-all" type="button">Pickup</button>
+<button class="flex-1 bg-white text-on-surface-variant py-2 rounded-lg font-label-md text-xs uppercase tracking-widest border border-outline-variant/30 hover:border-primary transition-all" type="button">Swap</button>
+</div>
+<div class="space-y-3">
+<div>
+<label class="font-label-md text-[10px] text-on-surface-variant uppercase ml-1">SWA Pairing #</label>
+<input class="w-full bg-surface-container-low border-outline-variant/30 rounded-lg p-3 text-body-md focus:ring-primary focus:border-primary" placeholder="e.g. D4219" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="font-label-md text-[10px] text-on-surface-variant uppercase ml-1">Start Date</label>
+<input class="w-full bg-surface-container-low border-outline-variant/30 rounded-lg p-3 text-body-md focus:ring-primary focus:border-primary" type="date"/>
+</div>
+<div>
+<label class="font-label-md text-[10px] text-on-surface-variant uppercase ml-1">Min Pay Credit</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-outline-variant/30 rounded-lg p-3 text-body-md focus:ring-primary focus:border-primary" placeholder="12.0" type="number"/>
+<span class="absolute right-3 top-3.5 text-on-surface-variant text-xs font-bold">HRS</span>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full bg-secondary text-white font-headline-md py-4 rounded-xl shadow-lg shadow-secondary/20 flex items-center justify-center gap-2 transition-transform active:scale-95 duration-150">
+<span class="material-symbols-outlined">send</span>
+                    Activate Watcher
+                </button>
+</form>
+</section>
+<!-- Board History -->
+<section class="space-y-4">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-headline-md text-headline-md text-aviation-navy">Board History</h3>
+<button class="text-primary font-label-md text-sm">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Entry 1 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant/20 shadow-sm flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-secondary-fixed rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">swap_horiz</span>
+</div>
+<div>
+<p class="font-bold text-aviation-navy">Swap: C2104</p>
+<p class="font-label-md text-[11px] text-on-surface-variant">May 12 - May 14</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-status-active text-white text-[10px] font-bold uppercase tracking-wider">Cleared</span>
+</div>
+<!-- Entry 2 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant/20 shadow-sm flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest rounded-lg flex items-center justify-center text-aviation-navy">
+<span class="material-symbols-outlined">arrow_downward</span>
+</div>
+<div>
+<p class="font-bold text-aviation-navy">Drop: A9822</p>
+<p class="font-label-md text-[11px] text-on-surface-variant">May 18 - May 19</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-swa-gold text-aviation-navy text-[10px] font-bold uppercase tracking-wider">Pending</span>
+</div>
+<!-- Entry 3 -->
+<div class="bg-white p-4 rounded-xl border border-outline-variant/20 shadow-sm flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">radar</span>
+</div>
+<div>
+<p class="font-bold text-aviation-navy">Drop: D4219</p>
+<p class="font-label-md text-[11px] text-on-surface-variant">Jun 02 - Jun 04</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-container text-white text-[10px] font-bold uppercase tracking-wider">Active Watch</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Contextual) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface/90 dark:bg-surface-container-highest/90 backdrop-blur-lg flex justify-around items-center px-4 py-2 pb-safe border-t border-white/10 shadow-[0_-4px_12px_rgba(0,35,111,0.05)]">
+<a class="flex flex-col items-center justify-center bg-aviation-navy text-swa-gold rounded-full px-6 py-1.5 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label-md text-[10px]">Trades</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-[10px]">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-[10px]">Menu</span>
+</a>
+</nav>
+<!-- Micro-interactions Script -->
+<script>
+        const roleToggle = document.getElementById('role-toggle');
+        let isAdmin = false;
+
+        roleToggle.parentElement.addEventListener('click', () => {
+            isAdmin = !isAdmin;
+            if(isAdmin) {
+                roleToggle.style.transform = 'translateX(1.5rem)';
+                console.log('Switched to Admin/Scheduler Mode');
+            } else {
+                roleToggle.style.transform = 'translateX(0)';
+                console.log('Switched to Flight Attendant Mode');
+            }
+        });
+
+        // Simple form visual feedback
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if(this.classList.contains('active:scale-95')) return;
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 100);
+            });
+        });
+    </script>
+</body></html>

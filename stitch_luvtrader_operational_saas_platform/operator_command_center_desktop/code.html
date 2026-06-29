@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUVTrader | Operator Command Center</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c5c5d3",
+                        "primary": "#00236f",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ff8b80",
+                        "status-active": "#10B981",
+                        "aviation-navy": "#01356F",
+                        "surface-container": "#eceef0",
+                        "surface": "#f7f9fb",
+                        "secondary-container": "#2170e4",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#93000b",
+                        "secondary": "#0058be",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b6c4ff",
+                        "on-primary-fixed-variant": "#264191",
+                        "inverse-surface": "#2d3133",
+                        "error-container": "#ffdad6",
+                        "outline": "#757682",
+                        "on-secondary-fixed": "#001a42",
+                        "primary-container": "#1e3a8a",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-container": "#90a8ff",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "inverse-on-surface": "#eff1f3",
+                        "tertiary-container": "#87000a",
+                        "on-surface-variant": "#444651",
+                        "surface-bright": "#f7f9fb",
+                        "sky-tint": "#7A9DB1",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-primary-fixed": "#00164e",
+                        "swa-gold": "#FFC439",
+                        "on-background": "#191c1e",
+                        "inverse-primary": "#b6c4ff",
+                        "on-tertiary-fixed": "#410002",
+                        "tertiary-fixed-dim": "#ffb4ab",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dce1ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "slate-text": "#4F4F4F",
+                        "tertiary": "#5d0004",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-tint": "#4059aa",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Outfit"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "headline-lg": ["Outfit"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "headline-md": ["Outfit"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f7f9fb; font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 12px rgba(1, 53, 111, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Global Header -->
+<header class="sticky top-0 z-50 bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md border-b border-white/20 shadow-sm flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-aviation-navy text-3xl">flight_takeoff</span>
+<h1 class="font-headline-lg text-headline-lg font-bold text-aviation-navy">LUVTrader</h1>
+</div>
+<!-- Role Switcher -->
+<div class="hidden md:flex items-center bg-surface-container-low p-1 rounded-full border border-outline-variant/30">
+<button class="px-4 py-1.5 rounded-full text-label-md font-label-md text-on-surface-variant hover:bg-white transition-all">Flight Attendant</button>
+<button class="px-4 py-1.5 rounded-full text-label-md font-label-md bg-aviation-navy text-white shadow-md flex items-center gap-2">
+                    💻 Operator Command Center
+                </button>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex flex-col text-right">
+<span class="font-label-md text-label-md text-aviation-navy font-bold">Captain Sky</span>
+<span class="text-[10px] uppercase tracking-wider text-outline">DAL Base • Active Duty</span>
+</div>
+<div class="relative group">
+<div class="w-10 h-10 rounded-full border-2 border-swa-gold p-0.5 overflow-hidden cursor-pointer">
+<img class="w-full h-full object-cover rounded-full" data-alt="A professional high-resolution headshot of a commercial airline captain in a crisp white uniform with gold stripes, set against a blurred airport hangar background. The lighting is bright and authoritative, reflecting a high-end corporate aviation aesthetic with soft blue and gold tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5pyjDs9Z-Cdi6g7cKO3OZj3leFygIIiDIP3uJjwy3MYe9dm18JVBB0ye7jjrbMwc0ZDZ5OkThGovPjmJg8PWzYJsf4-oZb28q36zjZSwZXqC7-krLByh5X7pB1oYX1vMNd3YvrCFJazH3kcd0-ILKKl6yUn8tGCnlqcnC-eaPJFkE9yR-3jmbJB33UQ4aBpmextvoieaXiiLRMz8cfS29yRk0CfthrSBc4iuzlo_roceWIrE7dYbunw"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- KPI Metrics Bar -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Active Board Watches -->
+<div class="glass-panel p-5 rounded-xl transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">visibility</span>
+</div>
+<span class="text-status-active text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12%
+                    </span>
+</div>
+<h3 class="font-label-md text-label-md text-outline-variant mb-1 uppercase tracking-wider">Active Board Watches</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-aviation-navy">142</span>
+<span class="text-xs text-on-surface-variant font-medium">real-time</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[70%]"></div>
+</div>
+</div>
+<!-- Boards Cleared -->
+<div class="glass-panel p-5 rounded-xl transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-status-active/10 rounded-lg">
+<span class="material-symbols-outlined text-status-active">check_circle</span>
+</div>
+<span class="text-status-active text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +5.2%
+                    </span>
+</div>
+<h3 class="font-label-md text-label-md text-outline-variant mb-1 uppercase tracking-wider">Cleared This Month</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-aviation-navy">89</span>
+<span class="text-xs text-on-surface-variant font-medium">targets met</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-status-active w-[89%]"></div>
+</div>
+</div>
+<!-- Active Subscribers -->
+<div class="glass-panel p-5 rounded-xl transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary">group</span>
+</div>
+<span class="text-secondary text-xs font-bold flex items-center gap-1">
+                        Steady
+                    </span>
+</div>
+<h3 class="font-label-md text-label-md text-outline-variant mb-1 uppercase tracking-wider">Active Subscribers</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-aviation-navy">1,240</span>
+<span class="text-xs text-on-surface-variant font-medium">users</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[65%]"></div>
+</div>
+</div>
+<!-- MRR -->
+<div class="glass-panel p-5 rounded-xl transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-swa-gold/10 rounded-lg">
+<span class="material-symbols-outlined text-aviation-navy">payments</span>
+</div>
+<span class="text-status-active text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +$2.4k
+                    </span>
+</div>
+<h3 class="font-label-md text-label-md text-outline-variant mb-1 uppercase tracking-wider">Monthly Revenue</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md text-aviation-navy">$35,500</span>
+<span class="text-xs text-on-surface-variant font-medium">MRR</span>
+</div>
+<div class="mt-4 h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-swa-gold w-[78%]"></div>
+</div>
+</div>
+</section>
+<!-- Command Controls & Filtering -->
+<section class="glass-panel p-6 rounded-xl mb-stack-lg flex flex-col md:flex-row gap-6 items-end">
+<div class="flex-1 grid grid-cols-1 md:grid-cols-4 gap-4 w-full">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase">SWA Crew Base</label>
+<select class="bg-surface-container-low border-outline-variant/30 rounded-lg py-2 px-3 text-body-sm focus:ring-primary focus:border-primary">
+<option>All Bases</option>
+<option>DAL - Dallas Love</option>
+<option>MDW - Chicago Midway</option>
+<option>MCO - Orlando</option>
+<option>PHX - Phoenix</option>
+<option>BWI - Baltimore</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase">Service Tier</label>
+<select class="bg-surface-container-low border-outline-variant/30 rounded-lg py-2 px-3 text-body-sm focus:ring-primary focus:border-primary">
+<option>All Tiers</option>
+<option>Premium Plus</option>
+<option>Standard Elite</option>
+<option>Basic Watch</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase">Board Status</label>
+<select class="bg-surface-container-low border-outline-variant/30 rounded-lg py-2 px-3 text-body-sm focus:ring-primary focus:border-primary">
+<option>Active Pending</option>
+<option>Matching Found</option>
+<option>Cleared</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase">Quick Search</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-low border-outline-variant/30 rounded-lg py-2 pl-9 pr-3 text-body-sm focus:ring-primary focus:border-primary" placeholder="ID or Name..." type="text"/>
+</div>
+</div>
+</div>
+<button class="bg-aviation-navy hover:bg-primary text-white font-label-md px-6 py-2.5 rounded-lg flex items-center gap-2 transition-all shadow-md group">
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform duration-500">settings_suggest</span>
+                Run Auto-Match Algorithm
+            </button>
+</section>
+<!-- Master Queue Command Center -->
+<section class="glass-panel rounded-xl overflow-hidden shadow-xl border border-outline-variant/20">
+<div class="bg-aviation-navy px-6 py-4 flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-white flex items-center gap-3">
+<span class="material-symbols-outlined text-swa-gold">dashboard_customize</span>
+                    Master Queue Command Center
+                </h2>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-white/10 rounded-full text-white font-label-md text-[10px] flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-status-active animate-pulse"></span> 
+                        LIVE STREAMING
+                    </span>
+<button class="text-white hover:text-swa-gold transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant/30">
+<th class="px-6 py-4 text-left font-label-md text-label-md text-aviation-navy uppercase tracking-wider">ID</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-aviation-navy uppercase tracking-wider">FA Name</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-aviation-navy uppercase tracking-wider">Base</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-aviation-navy uppercase tracking-wider">Service Tier</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-aviation-navy uppercase tracking-wider">Pairing #</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-aviation-navy uppercase tracking-wider">Dates</th>
+<th class="px-6 py-4 text-left font-label-md text-label-md text-aviation-navy uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-right font-label-md text-label-md text-aviation-navy uppercase tracking-wider">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-sky-tint/10 transition-colors group">
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-outline-variant">#9421</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-xs">JM</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Jordan Miller</span>
+</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular font-bold text-aviation-navy">DAL</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full border border-secondary/20">PREMIUM</span>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">FL-8820</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-on-surface-variant">Oct 12 - 15</td>
+<td class="px-6 py-4">
+<span class="bg-status-active/10 text-status-active text-xs font-bold px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-active"></span> MATCHED
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-status-active hover:bg-emerald-600 text-white font-label-md px-4 py-2 rounded-lg flex items-center gap-2 ml-auto shadow-sm transition-all scale-95 group-hover:scale-100">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                                    Clear &amp; Notify FA
+                                </button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-sky-tint/10 transition-colors group">
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-outline-variant">#9420</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-swa-gold/20 flex items-center justify-center text-aviation-navy font-bold text-xs">SR</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Sarah Rogers</span>
+</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular font-bold text-aviation-navy">MDW</td>
+<td class="px-6 py-4">
+<span class="bg-primary/5 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full border border-primary/10">STANDARD</span>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">FL-7241</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-on-surface-variant">Oct 14 - 17</td>
+<td class="px-6 py-4">
+<span class="bg-swa-gold/10 text-on-surface-variant text-xs font-bold px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-swa-gold animate-pulse"></span> PENDING
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-outline-variant hover:bg-outline text-on-surface-variant font-label-md px-4 py-2 rounded-lg flex items-center gap-2 ml-auto transition-all">
+<span class="material-symbols-outlined text-sm">search</span>
+                                    Manual Assist
+                                </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-sky-tint/10 transition-colors group">
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-outline-variant">#9419</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary font-bold text-xs">TC</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Thomas Chen</span>
+</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular font-bold text-aviation-navy">PHX</td>
+<td class="px-6 py-4">
+<span class="bg-secondary-container/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded-full border border-secondary/20">PREMIUM</span>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">FL-9901</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-on-surface-variant">Oct 16 - 19</td>
+<td class="px-6 py-4">
+<span class="bg-status-active/10 text-status-active text-xs font-bold px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-active"></span> MATCHED
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-status-active hover:bg-emerald-600 text-white font-label-md px-4 py-2 rounded-lg flex items-center gap-2 ml-auto shadow-sm transition-all scale-95 group-hover:scale-100">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                                    Clear &amp; Notify FA
+                                </button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-sky-tint/10 transition-colors group">
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-outline-variant">#9418</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container/20 flex items-center justify-center text-error font-bold text-xs">LB</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Lisa Brown</span>
+</div>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular font-bold text-aviation-navy">MCO</td>
+<td class="px-6 py-4">
+<span class="bg-primary/5 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full border border-primary/10">STANDARD</span>
+</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular">FL-1123</td>
+<td class="px-6 py-4 font-data-tabular text-data-tabular text-on-surface-variant">Oct 18 - 20</td>
+<td class="px-6 py-4">
+<span class="bg-tertiary-container/10 text-error text-xs font-bold px-3 py-1 rounded-full flex items-center w-fit gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> CONFLICT
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="bg-error hover:bg-red-700 text-white font-label-md px-4 py-2 rounded-lg flex items-center gap-2 ml-auto transition-all">
+<span class="material-symbols-outlined text-sm">emergency_home</span>
+                                    Flag Admin
+                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-surface-container-low px-6 py-3 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Showing 4 of 1,240 Entries</span>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/30 text-outline hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-aviation-navy text-white font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/30 text-on-surface-variant hover:bg-white transition-colors text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/30 text-on-surface-variant hover:bg-white transition-colors text-xs">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded border border-outline-variant/30 text-outline hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Hidden on desktop, visible on mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface/90 dark:bg-surface-container-highest/90 backdrop-blur-lg border-t border-white/10 shadow-[0_-4px_12px_rgba(0,35,111,0.05)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-aviation-navy text-swa-gold rounded-full px-4 py-1 transition-all scale-90" href="#">
+<span class="material-symbols-outlined">swap_horiz</span>
+<span class="font-label-md text-label-md mt-1">Trades</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">menu</span>
+<span class="font-label-md text-label-md mt-1">Menu</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and real-time feel
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+        });
+
+        // Simulate real-time updates on some metrics
+        setInterval(() => {
+            const mrrElement = document.querySelector('section div:nth-child(4) span.font-headline-md');
+            if(mrrElement) {
+                let current = 35500;
+                let randomAdd = Math.floor(Math.random() * 50);
+                mrrElement.innerText = '$' + (current + randomAdd).toLocaleString();
+                mrrElement.classList.add('text-status-active');
+                setTimeout(() => mrrElement.classList.remove('text-status-active'), 1000);
+            }
+        }, 8000);
+    </script>
+</body></html>
